@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Técnico — Sistema - Anáhuac (CUVA Coacalco)</title>
+    <style>
+        :root {
+            --primary: #4B0082;
+            --primary-dark: #2A004A;
+            --accent: #D4AF37;
+            --bg-page: #F4F5F8;
+            --text: #1F2937;
+            --muted: #4B5563;
+            --border: #D1D5DB;
+            --code-bg: #111827;
+            --code-text: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text);
+            line-height: 1.65;
+            padding: 25px 15px;
+        }
+
+        .toolbar {
+            max-width: 920px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .toolbar button {
+            background: var(--accent);
+            color: var(--primary-dark);
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .document {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 45px 50px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+        }
+
+        /* PORTADA Y FICHA TÉCNICA */
+        .cover-header {
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+        }
+
+        .kicker {
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        h1.doc-title {
+            font-size: 2.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--muted);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 32px;
+            font-size: 0.92rem;
+        }
+
+        h2.sec-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin: 34px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        h3.sub-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin: 18px 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin: 8px 0 16px 24px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 22px;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+        }
+
+        tr:nth-child(even) td {
+            background: #F9FAFB;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.84rem;
+            margin: 12px 0 20px;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            background: #F3F4F6;
+            color: var(--primary-dark);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .diagram-box {
+            background: #FAF5FF;
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 16px 0 22px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: var(--primary-dark);
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .toolbar {
+                display: none;
+            }
+            .document {
+                box-shadow: none;
+                padding: 20px 25px;
+                max-width: 100%;
+            }
+            h2.sec-title {
+                page-break-after: avoid;
+            }
+            table, pre, .meta-grid, .diagram-box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <div><strong>MANUAL TÉCNICO — SISTEMA - ANÁHUAC</strong></div>
+        <button onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+    </div>
+
+    <div class="document">
+        <!-- 1. PORTADA Y CONTROL DE DOCUMENTO -->
+        <div class="cover-header">
+            <div class="kicker">Documentación Técnica de Software • Sistema Dual</div>
+            <h1 class="doc-title">Manual Técnico: Sistema - Anáhuac</h1>
+            <p class="subtitle">Plataforma Web de Gestión Académica, Control de Asistencia y Mapa Interactivo del Campus — Centro Universitario Valle de Anáhuac (Plantel Coacalco)</p>
+        </div>
+
+        <div class="meta-grid">
+            <div><strong>Unidad Económica:</strong><br>Centro Universitario Valle de Anáhuac</div>
+            <div><strong>Autor / Desarrollador:</strong><br>Leonardo Ortega Hernández</div>
+            <div><strong>Mentor de Unidad Económica:</strong><br>Mtro. Manuel Alejandro Aguilar Pérez</div>
+            <div><strong>Mentor Académico:</strong><br>Lic. Sugeildy Plata Herrera</div>
+            <div><strong>Versión del Documento:</strong><br>v3.0 (Diciembre 2026)</div>
+            <div><strong>Arquitectura:</strong><br>HTML5, CSS3, JavaScript y LocalStorage</div>
+        </div>
+
+        <!-- 2. INTRODUCCIÓN, PROPÓSITO Y ALCANCE -->
+        <h2 class="sec-title">1. Introducción, Propósito y Alcance</h2>
+        <p>
+            El presente manual técnico describe la estructura interna, el funcionamiento lógico, los módulos operativos y los mecanismos de persistencia de datos de <strong>Sistema - Anáhuac</strong>. Su propósito es servir como referencia técnica para el mantenimiento, la auditoría y la evolución del sistema dentro del plantel.
+        </p>
+        <ul>
+            <li><strong>Alcance funcional:</strong> Portal de acceso por roles (Estudiante, Profesor y Administrador), pase de lista con marca de tiempo, control de salidas anticipadas con justificación, gestión de horarios semanales/diarios, generación de reportes por Gmail y plano interactivo del campus con 17 zonas configurables.</li>
+            <li><strong>Público objetivo:</strong> Desarrolladores, coordinadores de sistemas, mentores del programa dual y personal administrativo encargado de dar soporte o actualizar el código.</li>
+        </ul>
+
+        <!-- 3. ARQUITECTURA DEL SISTEMA Y TECNOLOGÍAS -->
+        <h2 class="sec-title">2. Arquitectura del Sistema y Stack Tecnológico</h2>
+        <p>
+            La aplicación opera bajo una arquitectura <strong>Client-Side (SPA multipanel)</strong> implementada en un archivo principal <code>index.html</code> vinculado a <code>manual.html</code> y al recurso gráfico <code>Planos Anahuac_2.png</code>, utilizando <code>localStorage</code> como almacén persistente en el navegador.
+        </p>
+
+        <div class="diagram-box">[Navegador Web]
+  ├── index.html (Interfaz + Estilos CSS + Lógica JS)
+  │     ├── Vistas: Inicio | Profesor | Estudiante | Admin | Editor Masivo Mapa
+  │     ├── Modales: Rol | Login | Clave Admin | Horario | Alta/Edición | Mapa
+  │     └── Persistencia: window.localStorage (Claves v3)
+  ├── manual.html (Documentación de Usuario con Índice por Perfil)
+  └── Planos Anahuac_2.png (Plano Base con Hotspots Posicionados por %)</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Componente / Capa</th>
+                    <th>Tecnología / Recurso</th>
+                    <th>Función Técnica</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Estructura Semántica</td>
+                    <td>HTML5 (<code>&lt;template&gt;</code>, modales, tablas)</td>
+                    <td>Define vistas, formularios y clonación del plano interactivo en múltiples paneles.</td>
+                </tr>
+                <tr>
+                    <td>Estilos y Diseño</td>
+                    <td>CSS3 (Variables CSS, Grid/Flexbox, Media Queries)</td>
+                    <td>Aplica paleta institucional morada/dorada, estilos de edición admin y posicionamiento de zonas.</td>
+                </tr>
+                <tr>
+                    <td>Lógica de Negocio</td>
+                    <td>JavaScript Vanilla (ES6+)</td>
+                    <td>Valida credenciales, calcula horas de entrada/salida, filtra horarios y renderiza tablas.</td>
+                </tr>
+                <tr>
+                    <td>Iconografía</td>
+                    <td>FontAwesome 6.4.0 (CDN)</td>
+                    <td>Provee íconos visuales para acciones, roles, navegación y alertas.</td>
+                </tr>
+                <tr>
+                    <td>Almacenamiento Local</td>
+                    <td>Web Storage API (<code>localStorage</code>)</td>
+                    <td>Conserva cambios en horarios, usuarios, asistencias y configuración de aulas entre sesiones.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 4. ESTRUCTURA DE ARCHIVOS Y REQUISITOS DE DESPLIEGUE -->
+        <h2 class="sec-title">3. Instalación y Estructura de Archivos</h2>
+        <p>Para ejecutar el sistema de forma local o en un servidor web estático, los archivos deben conservar los nombres y la ubicación relativa que se detallan a continuación:</p>
+
+        <pre><code>proyecto_anahuac/
+├── index.html              # Aplicación principal (vistas, modales y lógica JS)
+├── manual.html             # Manual de usuario por rol con índice y capturas
+└── Planos Anahuac_2.png    # Imagen del plano arquitectónico del plantel</code></pre>
+
+        <ol>
+            <li>Coloca los tres archivos en la misma carpeta del equipo o servidor.</li>
+            <li>Abre <code>index.html</code> en un navegador moderno con acceso a internet (para cargar los íconos de FontAwesome y las imágenes del carrusel).</li>
+            <li>Verifica que <code>Planos Anahuac_2.png</code> se muestre al abrir cualquiera de los mapas interactivos.</li>
+        </ol>
+
+        <!-- 5. ESPECIFICACIÓN DE MÓDULOS Y FUNCIONES -->
+        <h2 class="sec-title">4. Módulos del Sistema y Funciones Clave</h2>
+
+        <h3 class="sub-title">4.1 Autenticación y Control de Acceso</h3>
+        <ul>
+            <li><code>procesarLogin(event)</code>: Valida que la contraseña ingresada sea <code>1234</code> y busca coincidencias (insensibles a mayúsculas/minúsculas) en <code>listaProfesoresDB</code> o <code>listaAlumnosDB</code> según el rol elegido.</li>
+            <li><code>validarAdmin()</code>: Verifica el código administrativo (<code>1234</code>), activa <code>setAdminMode(true)</code>, habilita <code>contentEditable</code> en textos clave de la portada y muestra <code>panelAdminGeneralView</code>.</li>
+        </ul>
+
+        <h3 class="sub-title">4.2 Asistencia, Salidas y Gestión de Horarios</h3>
+        <ul>
+            <li><code>registrarSalida(tipo)</code>: Captura la hora de salida del docente; si es menor a <code>"14:00"</code> y no hay justificación en <code>#profMotivo</code>, despliega la alerta de salida anticipada y exige el motivo antes de guardar.</li>
+            <li><code>cargarHorario(rol, modo)</code> y <code>guardarMateria(event)</code>: Permiten alternar entre vista diaria (<code>'hoy'</code>) y semanal (<code>'semana'</code>), así como insertar, editar o eliminar clases y persistir el arreglo actualizado.</li>
+        </ul>
+
+        <h3 class="sub-title">4.3 Administración de Usuarios y Reportes Gmail</h3>
+        <ul>
+            <li><code>renderAdminLista(tipo)</code>, <code>guardarNuevoRegistroAdmin(event)</code> y <code>guardarEdicionTotal(event)</code>: Administran las colecciones de 7 profesores y 20 estudiantes precargados (más altas posteriores), actualizando asistencia, matrícula, aula, horario y justificantes.</li>
+            <li><code>enviarReporteGmail(nombre, matricula, carrera)</code>: Construye una URL con parámetros codificados (<code>to</code>, <code>su</code> y <code>body</code>) hacia <code>https://mail.google.com/mail/?view=cm&amp;fs=1</code> con los datos del alumno y la marca de tiempo actual.</li>
+        </ul>
+
+        <h3 class="sub-title">4.4 Plano Interactivo y Editor Masivo del Mapa</h3>
+        <ul>
+            <li>Al cargar el DOM, se clona <code>#tplMapaRealAnahuac</code> en los contenedores de Profesor, Estudiante y Administrador, y <code>actualizarTooltipsMapas()</code> inyecta la información de cada hotspot desde <code>mapaHotspotsDB</code>.</li>
+            <li><code>abrirApartadoModificarMapa()</code> y <code>guardarTodoElMapaMasivo()</code>: Renderizan una tabla editable con las 17 zonas del campus (<code>hs-audiovisual</code>, <code>hs-juzgado</code>, <code>hs-s110</code> a <code>hs-s101</code>, <code>hs-auditorio</code>, <code>hs-explanada2</code>, <code>hs-cancha</code>, <code>hs-explanada1</code> y <code>hs-sanitarios</code>) y guardan todos los campos en <code>cuva_mapa_db_v3</code>.</li>
+        </ul>
+
+        <!-- 6. MODELO DE DATOS Y CLAVES DE LOCALSTORAGE -->
+        <h2 class="sec-title">5. Modelo de Datos y Persistencia (<code>localStorage</code>)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Clave en <code>localStorage</code></th>
+                    <th>Estructura</th>
+                    <th>Contenido Almacenado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>cuva_mapa_db_v3</code></td>
+                    <td>Objeto por ID de zona</td>
+                    <td><code>titulo</code>, <code>estado</code>, <code>materia</code>, <code>profesor</code> y <code>grupo</code> de cada espacio.</td>
+                </tr>
+                <tr>
+                    <td><code>cuva_h_profe_v3</code> / <code>cuva_h_est_v3</code></td>
+                    <td>Arreglo de objetos</td>
+                    <td>Registros de horario con <code>dia</code>, <code>materia</code>, <code>docLic</code>, <code>aula</code> y <code>horario</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>cuva_l_profe_v3</code></td>
+                    <td>Arreglo de objetos</td>
+                    <td>Datos de docentes: <code>id</code>, <code>nombre</code>, <code>pass</code>, <code>materia</code>, <code>aula</code>, <code>horario</code>, <code>asistencia</code>, <code>horaSalida</code> y <code>justificacion</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>cuva_l_alum_v3</code></td>
+                    <td>Arreglo de objetos</td>
+                    <td>Datos de alumnos: <code>id</code>, <code>nombre</code>, <code>pass</code>, <code>matricula</code>, <code>carrera</code>, <code>horario</code>, <code>aula</code> y <code>asistencia</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 7. MANTENIMIENTO, SEGURIDAD Y SOLUCIÓN DE FALLAS -->
+        <h2 class="sec-title">6. Mantenimiento, Consideraciones de Seguridad y Fallas Comunes</h2>
+        <ul>
+            <li><strong>Seguridad en entorno prototipo:</strong> Las contraseñas (<code>1234</code>) y la lógica de roles se evalúan en el cliente para fines académicos/operativos locales; para un despliegue productivo en internet se recomienda migrar autenticación, validación y persistencia a un backend con base de datos relacional y sesiones seguras.</li>
+            <li><strong>Imagen del plano ausente:</strong> Si <code>Planos Anahuac_2.png</code> no carga, comprobar que el nombre del archivo coincida exactamente (respetando mayúsculas, espacios y guion bajo) con el atributo <code>src</code> dentro de <code>#tplMapaRealAnahuac</code>.</li>
+            <li><strong>Reinicio de datos de prueba:</strong> Si se requiere volver a los valores iniciales de fábrica, eliminar las claves <code>cuva_*_v3</code> desde el panel de almacenamiento del navegador y recargar la página.</li>
+        </ul>
+    </div>
+
+</body>
+</html>

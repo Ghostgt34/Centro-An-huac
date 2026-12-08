@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Universitario Valle de Anáhuac - Plantel Coacalco</title>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4B0082;        /* Morado Institucional CUVA */
+            --primary-light: #6A0DAD;  
+            --primary-dark: #2A004A;   
+            --accent: #D4AF37;         /* Dorado */
+            --bg-light: #F8F9FA;
+            --text-dark: #212529;
+            --text-muted: #6C757D;
+            --danger: #DC3545;
+            --success: #28A745;
+            --warning: #FFC107;
+            --border-radius: 12px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        #adminBanner {
+            display: none;
+            background-color: #FFF3CD;
+            color: #856404;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #FFEEBA;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+        }
+
+        body.admin-mode [contenteditable="true"] {
+            outline: 2px dashed #D4AF37 !important;
+            background-color: rgba(212, 175, 55, 0.15) !important;
+            border-radius: 4px;
+            cursor: text;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-symbol {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: bold;
+            border: 2px solid var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .btn-help {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-help:hover {
+            background-color: #FFFFFF;
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-admin:hover {
+            background-color: #f1c40f;
+            transform: translateY(-2px);
+        }
+
+        .btn-purple {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-green {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-green:hover {
+            background-color: #218838;
+        }
+
+        .btn-red {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-red:hover {
+            background-color: #bd2130;
+        }
+
+        /* HERO SLIDER */
+        .hero-section {
+            position: relative;
+            height: 460px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .slider-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .slider-bg.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(0deg, rgba(42,0,74,0.85) 0%, rgba(75,0,130,0.65) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            position: relative;
+            font-size: 1.8rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            position: relative;
+        }
+
+        /* === MAPA FIEL AL PLANO ARQUITECTÓNICO REAL CUVA === */
+        .croquis-container {
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .croquis-container.active {
+            display: block !important;
+        }
+
+        .croquis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .croquis-header h3 {
+            font-size: 1.25rem;
+            color: #000000;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        /* MODALES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-icon {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            border: 1px solid #CED4DA;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .panel-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #F1F3F5;
+            padding-bottom: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            font-size: 0.95rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #E9ECEF;
+            font-size: 0.92rem;
+        }
+
+        .btn-edit {
+            background-color: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-green { background: #D4EDDA; color: #155724; }
+        .badge-yellow { background: #FFF3CD; color: #856404; }
+        .badge-red { background: #F8D7DA; color: #721C24; }
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 30px 5% 15px;
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ========================================================= */
+        /* ESTILOS Y COORDENADAS PARA HOTSPOTS DEL PLANO INTERACTIVO  */
+        /* ========================================================= */
+        .blueprint-container {
+            position: relative;
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: visible !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: #ffffff;
+            border: 2px solid #000;
+        }
+
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            border: 2px dashed rgba(75, 0, 130, 0.3);
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+            z-index: 20;
+            background-color: rgba(75, 0, 130, 0.05);
+        }
+
+        .hotspot:hover {
+            background-color: rgba(106, 13, 173, 0.35);
+            border-color: #6A0DAD;
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.6);
+            z-index: 100;
+        }
+
+        .hotspot .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 105%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            width: 230px;
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            border: 1px solid #D4AF37;
+            transition: all 0.2s ease-in-out;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .hotspot .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -7px;
+            border-width: 7px;
+            border-style: solid;
+            border-color: #0f172a transparent transparent transparent;
+        }
+
+        .hotspot.tooltip-bottom .tooltip {
+            bottom: auto;
+            top: 105%;
+            transform: translateX(-50%) translateY(-8px);
+        }
+
+        .hotspot.tooltip-bottom .tooltip::after {
+            top: auto;
+            bottom: 100%;
+            border-color: transparent transparent #0f172a transparent;
+        }
+
+        .hotspot:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Coordenadas relativas */
+        .hs-audiovisual    { top: 66.2%; left: 18.2%; width: 14.2%; height: 5.6%; }
+        .hs-juzgado        { top: 72.2%; left: 18.2%; width: 14.2%; height: 6.2%; }
+        .hs-s110           { top: 78.8%; left: 18.2%; width: 14.2%; height: 6.5%; }
+        .hs-s109           { top: 86.2%; left: 39.2%; width: 24.8%; height: 9.8%; }
+
+        .hs-auditorio      { top: 3.8%;  left: 23.2%; width: 22.8%; height: 28.5%; }
+        .hs-explanada2     { top: 32.2%; left: 28.2%; width: 42.0%; height: 15.5%; }
+        .hs-cancha         { top: 48.5%; left: 34.2%; width: 37.8%; height: 18.5%; }
+        .hs-explanada1     { top: 64.2%; left: 40.2%; width: 37.5%; height: 20.0%; }
+
+        .hs-s108           { top: 8.5%;  left: 70.0%; width: 21.8%; height: 6.0%; }
+        .hs-s107           { top: 14.8%; left: 70.5%; width: 21.8%; height: 6.0%; }
+        .hs-s106           { top: 21.2%; left: 71.0%; width: 21.8%; height: 6.0%; }
+        .hs-s105           { top: 27.5%; left: 71.5%; width: 21.8%; height: 6.0%; }
+        .hs-sanitarios     { top: 33.8%; left: 72.0%; width: 21.8%; height: 7.2%; }
+        .hs-s104           { top: 41.5%; left: 73.0%; width: 21.8%; height: 5.8%; }
+        .hs-s103           { top: 47.5%; left: 73.5%; width: 21.8%; height: 5.8%; }
+        .hs-s102           { top: 53.2%; left: 74.0%; width: 21.8%; height: 5.8%; }
+        .hs-s101           { top: 59.0%; left: 74.5%; width: 21.8%; height: 5.8%; }
+
+        /* Inputs compactos para tabla de edición masiva del mapa */
+        .table-map-input {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid #CED4DA;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .table-map-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(75, 0, 130, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="adminBanner">
+        ⚙️ <strong>MODO ADMINISTRADOR ACTIVO:</strong> Puedes editar textos de la portada directamente, gestionar usuarios o modificar todo el mapa.
+    </div>
+
+    <!-- ENCABEZADO CON SECCIÓN DE AYUDA -->
+    <header>
+        <div class="logo-container" onclick="showView('inicioView')">
+            <div class="logo-symbol"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+                <h1 id="headerTitle">Centro Universitario Valle de Anáhuac</h1>
+                <span id="headerSubtitle">Plantel Coacalco</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="manual.html" target="_blank" class="btn btn-help" title="Abrir Manual de Usuario por Perfil">
+                <i class="fa-solid fa-circle-question"></i> Ayuda / Manual
+            </a>
+            <button class="btn btn-admin" id="btnAdminMain" onclick="toggleAdminAuth()">
+                <i class="fa-solid fa-lock"></i> Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- VISTA 1: LANDING PAGE -->
+    <div id="inicioView" class="view-section active">
+        <div class="hero-section">
+            <div class="slider-bg active" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB6IhVZFQAyXxdMIHi5xFFfJVsO_BNnDnUbcNO4vn3VA&s=10');"></div>
+            <div class="slider-bg" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGiH89gK2e5S8wu9fqYL4qfJEuEhUdKZR6urO0GXZ9rRx4X-_CobRZPYs&s=10');"></div>
+            <div class="slider-bg" style="background-image: url('https://documentos.contadoresmexico.org.mx/universidades/gaceta/21/Abril_2021/images/editorial.jpg');"></div>
+            <div class="slider-bg" style="background-image: url('https://cuvacoacalco.milaulas.com/pluginfile.php/2/course/section/1/Banderin%20CUVA%20%282%29.png?time=1706283059246');"></div>
+            <div class="slider-bg" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBFLSX0Cq2rULqaWsNnMuJbwwg61mY0DR2SvmNWirv-gjj8yAuESZgIK_d&s=10');"></div>
+            
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-content">
+                <h2 id="heroTitle">Bienvenidos al Centro Universitario Valle de Anáhuac</h2>
+                <p id="heroSubtitle">Formación Profesional y Excelencia Académica en Coacalco, Estado de México.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-admin" onclick="openModal('modalSeleccionRol')" style="padding: 12px 28px; font-size: 1rem;">
+                        <i class="fa-solid fa-right-to-bracket"></i> Acceso a Portal
+                    </button>
+                    <a href="manual.html" target="_blank" class="btn btn-help" style="padding: 12px 24px; font-size: 1rem;">
+                        <i class="fa-solid fa-book-open"></i> Guía de Usuario
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title" id="secTitleOferta">Licenciaturas e Ingenierías en Coacalco</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fa-solid fa-code" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h3 id="card1Title">Tecnología y Sistemas</h3>
+                    <p id="card1Desc">Ingeniería en Sistemas, Licenciatura en Informática Administrativa y Programación Web.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-scale-balanced" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h3 id="card2Title">Derecho y Criminología</h3>
+                    <p id="card2Desc">Formación jurídica integral y peritaje criminalístico institucional.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-chart-line" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h3 id="card3Title">Administración y Negocios</h3>
+                    <p id="card3Desc">Estrategia financiera, contaduría pública y dirección empresarial.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 2: PANEL PROFESOR -->
+    <div id="panelProfesorView" class="view-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2>Portal Docente - Universidad Valle de Anáhuac</h2>
+                <div style="display: flex; gap: 10px;">
+                    <a href="manual.html#docente" target="_blank" class="btn btn-admin"><i class="fa-solid fa-circle-question"></i> Ayuda Docente</a>
+                    <button class="btn btn-purple" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Registro de Entrada y Asistencia</h3>
+                <div class="info-grid">
+                    <p><strong>Profesor:</strong> <span id="profNombre">---</span></p>
+                    <p><strong>Rol:</strong> Docente / Orientador</p>
+                    <p><strong>Hora de Ingreso:</strong> <span id="profHoraEntrada">---</span></p>
+                    <p><strong>Estado:</strong> <span class="badge badge-green">A Tiempo</span></p>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Registro de Hora de Salida</h3>
+                <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label style="font-size: 0.9rem; font-weight: bold;">Hora de Salida Real:</label>
+                        <input type="time" id="profHoraSalida" class="input-field" style="margin-bottom:0;">
+                    </div>
+                    <button class="btn btn-purple" onclick="registrarSalida('profesor')">Confirmar Salida</button>
+                </div>
+                <div id="profMotivoBox" style="display:none; margin-top: 15px; background: #FFF3CD; padding: 12px; border-radius: 8px;">
+                    <strong style="color: #856404;">⚠️ Salida Anticipada Detectada:</strong>
+                    <textarea id="profMotivo" class="input-field" placeholder="Escriba aquí la razón de su salida temprana..." style="height: 60px; margin-top: 5px;"></textarea>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+                <button class="btn btn-purple" onclick="cargarHorario('profesor', 'hoy')"><i class="fa-solid fa-calendar-day"></i> Horario del Día de Hoy</button>
+                <button class="btn btn-purple" onclick="cargarHorario('profesor', 'semana')"><i class="fa-solid fa-calendar-week"></i> Horario de la Semana</button>
+                <button class="btn btn-admin" onclick="openAddMateriaModal('profesor')"><i class="fa-solid fa-plus"></i> Agregar Clase / Materia</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Materia</th>
+                            <th>Licenciatura / Carrera</th>
+                            <th>Edificio / Aula</th>
+                            <th>Horario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyHorarioProfesor"></tbody>
+                </table>
+            </div>
+
+            <!-- BOTÓN Y MAPA PROFESOR -->
+            <div style="text-align: center; margin: 25px 0 15px;">
+                <button class="btn btn-admin" onclick="toggleMapa('croquisProfesorBox')" style="padding: 12px 24px; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <i class="fa-solid fa-map-location-dot"></i> 🗺️ Mapa
+                </button>
+            </div>
+
+            <div class="croquis-container" id="croquisProfesorBox">
+                <div class="croquis-header">
+                    <h3><i class="fa-solid fa-compass-drafting"></i> Plano Arquitectónico Real CUVA</h3>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn btn-admin btn-edit-map" style="display:none; padding: 4px 10px; font-size: 0.8rem;" onclick="abrirModalEditarMapa()"><i class="fa-solid fa-pen"></i> Editar Datos del Mapa</button>
+                        <span style="font-size: 0.85rem; font-weight: bold; background: #000; color: #fff; padding: 4px 10px; border-radius: 4px;">PLANTEL COACALCO</span>
+                    </div>
+                </div>
+                <div id="mapaProfesorContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 3: PANEL ESTUDIANTE -->
+    <div id="panelEstudianteView" class="view-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2>Portal de Estudiantes - Anáhuac Coacalco</h2>
+                <div style="display: flex; gap: 10px;">
+                    <a href="manual.html#estudiante" target="_blank" class="btn btn-admin"><i class="fa-solid fa-circle-question"></i> Ayuda Estudiante</a>
+                    <button class="btn btn-purple" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Asistencia Diaria del Estudiante</h3>
+                <div class="info-grid">
+                    <p><strong>Estudiante:</strong> <span id="estNombre">---</span></p>
+                    <p><strong>Matrícula:</strong> <span id="estMatriculaDisplay">2026-CUVA-019</span></p>
+                    <p><strong>Hora de Llegada:</strong> <span id="estHoraEntrada">---</span></p>
+                    <p><strong>Estado:</strong> <span class="badge badge-green">Presente</span></p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+                <button class="btn btn-purple" onclick="cargarHorario('estudiante', 'hoy')"><i class="fa-solid fa-calendar-day"></i> Horario del Día de Hoy</button>
+                <button class="btn btn-purple" onclick="cargarHorario('estudiante', 'semana')"><i class="fa-solid fa-calendar-week"></i> Horario de la Semana</button>
+                <button class="btn btn-admin" onclick="openAddMateriaModal('estudiante')"><i class="fa-solid fa-plus"></i> Agregar Materia</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Materia</th>
+                            <th>Docente Asignado</th>
+                            <th>Edificio / Aula</th>
+                            <th>Horario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyHorarioEstudiante"></tbody>
+                </table>
+            </div>
+
+            <!-- BOTÓN Y MAPA ESTUDIANTE -->
+            <div style="text-align: center; margin: 25px 0 15px;">
+                <button class="btn btn-admin" onclick="toggleMapa('croquisEstudianteBox')" style="padding: 12px 24px; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <i class="fa-solid fa-map-location-dot"></i> 🗺️ Mapa
+                </button>
+            </div>
+
+            <div class="croquis-container" id="croquisEstudianteBox">
+                <div class="croquis-header">
+                    <h3><i class="fa-solid fa-compass-drafting"></i> Plano Arquitectónico Real CUVA</h3>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn btn-admin btn-edit-map" style="display:none; padding: 4px 10px; font-size: 0.8rem;" onclick="abrirModalEditarMapa()"><i class="fa-solid fa-pen"></i> Editar Datos del Mapa</button>
+                        <span style="font-size: 0.85rem; font-weight: bold; background: #000; color: #fff; padding: 4px 10px; border-radius: 4px;">PLANTEL COACALCO</span>
+                    </div>
+                </div>
+                <div id="mapaEstudianteContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 4: PANEL COMPLETO ADMINISTRADOR -->
+    <div id="panelAdminGeneralView" class="view-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2>Panel Administrador - Control Total</h2>
+                <div style="display: flex; gap: 10px;">
+                    <a href="manual.html#admin" target="_blank" class="btn btn-admin"><i class="fa-solid fa-circle-question"></i> Ayuda Admin</a>
+                    <button class="btn btn-purple" onclick="showView('inicioView')"><i class="fa-solid fa-house"></i> Volver al Inicio</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h3 style="border-bottom: none; margin-bottom: 0;">Gestión de Registros</h3>
+                        <p style="font-size: 0.9rem; color: #666;">Seleccione la lista para consultar asistencia o agregar un nuevo usuario:</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-purple" onclick="renderAdminLista('profesores')"><i class="fa-solid fa-chalkboard-user"></i> Lista Profesores (7)</button>
+                        <button class="btn btn-purple" onclick="renderAdminLista('alumnos')"><i class="fa-solid fa-user-graduate"></i> Lista Estudiantes (20)</button>
+                        <button class="btn btn-green" id="btnAgregarNuevoAdmin" onclick="abrirModalAgregarNuevoAdmin()"><i class="fa-solid fa-user-plus"></i> Agregar Nuevo</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="tablaAdminControl">
+                    <thead id="theadAdminControl"></thead>
+                    <tbody id="tbodyAdminControl"></tbody>
+                </table>
+            </div>
+
+            <!-- BOTÓN MAPA Y BOTÓN MODIFICAR MAPA EN ADMINISTRADOR -->
+            <div style="display: flex; justify-content: center; gap: 15px; margin: 25px 0 15px; flex-wrap: wrap;">
+                <button class="btn btn-admin" onclick="toggleMapa('croquisAdminBox')" style="padding: 12px 24px; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <i class="fa-solid fa-map-location-dot"></i> 🗺️ Mapa
+                </button>
+                <button class="btn btn-purple" onclick="abrirApartadoModificarMapa()" style="padding: 12px 24px; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <i class="fa-solid fa-pen-to-square"></i> ✏️ Modificar Mapa
+                </button>
+            </div>
+
+            <div class="croquis-container" id="croquisAdminBox">
+                <div class="croquis-header">
+                    <h3><i class="fa-solid fa-compass-drafting"></i> Plano Arquitectónico Real CUVA</h3>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn btn-admin btn-edit-map" style="display:none; padding: 4px 10px; font-size: 0.8rem;" onclick="abrirModalEditarMapa()"><i class="fa-solid fa-pen"></i> Edición Rápida</button>
+                        <span style="font-size: 0.85rem; font-weight: bold; background: #000; color: #fff; padding: 4px 10px; border-radius: 4px;">PLANTEL COACALCO</span>
+                    </div>
+                </div>
+                <div id="mapaAdminContent"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- VISTA 5: APARTADO COMPLETO PARA MODIFICAR TODO EL MAPA (SOLO ADMIN) -->
+    <div id="modificarMapaView" class="view-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2><i class="fa-solid fa-map"></i> Editor General del Mapa del Campus</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-green" onclick="guardarTodoElMapaMasivo()"><i class="fa-solid fa-floppy-disk"></i> Guardar Todos los Cambios</button>
+                    <button class="btn btn-purple" onclick="showView('panelAdminGeneralView')"><i class="fa-solid fa-arrow-left"></i> Volver al Panel Admin</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <p style="color: #555; font-size: 0.95rem;">
+                    Modifica directamente el <strong>Estado (Disponible / Ocupado)</strong>, la <strong>Materia o Actividad</strong>, el <strong>Profesor asignado</strong> y el <strong>Grupo</strong> de cualquier salón, auditorio, cancha o explanada. Al guardar, los cambios se reflejarán permanentemente en todos los mapas del sistema.
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 18%;">Espacio / Salón</th>
+                            <th style="width: 18%;">Disponibilidad / Estado</th>
+                            <th style="width: 24%;">Materia / Actividad</th>
+                            <th style="width: 22%;">Profesor / Encargado</th>
+                            <th style="width: 18%;">Grupo / Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyEditorMasivoMapa"></tbody>
+                </table>
+            </div>
+
+            <div style="text-align: right; margin-top: 15px;">
+                <button class="btn btn-green" onclick="guardarTodoElMapaMasivo()" style="padding: 12px 24px; font-size: 1rem;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Todos los Cambios del Mapa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLANTILLA BASE DEL MAPA INTERACTIVO -->
+    <template id="tplMapaRealAnahuac">
+        <div class="blueprint-container" style="position: relative; width: 100%; max-width: 950px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); background: #ffffff; border: 2px solid #000;">
+            <img src="Planos Anahuac_2.png" alt="Plano Arquitectónico CUVA" style="width: 100%; height: auto; display: block; user-select: none;">
+
+            <div class="hotspot hs-audiovisual" data-hotspot-id="hs-audiovisual"><div class="tooltip"></div></div>
+            <div class="hotspot hs-juzgado" data-hotspot-id="hs-juzgado"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s110" data-hotspot-id="hs-s110"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s109" data-hotspot-id="hs-s109"><div class="tooltip"></div></div>
+            <div class="hotspot hs-auditorio" data-hotspot-id="hs-auditorio"><div class="tooltip"></div></div>
+            <div class="hotspot hs-explanada2" data-hotspot-id="hs-explanada2"><div class="tooltip"></div></div>
+            <div class="hotspot hs-cancha" data-hotspot-id="hs-cancha"><div class="tooltip"></div></div>
+            <div class="hotspot hs-explanada1" data-hotspot-id="hs-explanada1"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s108" data-hotspot-id="hs-s108"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s107" data-hotspot-id="hs-s107"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s106" data-hotspot-id="hs-s106"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s105" data-hotspot-id="hs-s105"><div class="tooltip"></div></div>
+            <div class="hotspot hs-sanitarios" data-hotspot-id="hs-sanitarios"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s104" data-hotspot-id="hs-s104"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s103" data-hotspot-id="hs-s103"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s102" data-hotspot-id="hs-s102"><div class="tooltip"></div></div>
+            <div class="hotspot hs-s101" data-hotspot-id="hs-s101"><div class="tooltip"></div></div>
+        </div>
+    </template>
+
+    <!-- MODALES DE CONTROL -->
+    <div class="modal" id="modalSeleccionRol">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalSeleccionRol')">&times;</span>
+            <h2 style="color: var(--primary-dark); margin-bottom: 10px;">Acceso a Portal</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem;">Seleccione su perfil institucional:</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn btn-purple" style="justify-content: center; padding: 13px;" onclick="switchLoginModal('profesor')">
+                    <i class="fa-solid fa-chalkboard-user"></i> Soy Profesor / Orientador
+                </button>
+                <button class="btn btn-purple" style="justify-content: center; padding: 13px;" onclick="switchLoginModal('estudiante')">
+                    <i class="fa-solid fa-user-graduate"></i> Soy Estudiante
+                </button>
+                <button class="btn btn-admin" style="justify-content: center; padding: 13px; font-size: 1rem;" onclick="accesoDirectoAdminModal()">
+                    <i class="fa-solid fa-user-shield"></i> Administrador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modalLogin">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalLogin')">&times;</span>
+            <h3 id="loginTitle" style="color: var(--primary-dark); margin-bottom: 10px;">Iniciar Sesión</h3>
+            <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Ingrese su nombre registrado y la contraseña institucional (<strong>1234</strong>).</p>
+            <form onsubmit="procesarLogin(event)">
+                <input type="hidden" id="loginTipoRol">
+                <div style="text-align: left;">
+                    <label style="font-size: 0.88rem; font-weight: bold;">Nombre Completo o Primer Nombre:</label>
+                    <input type="text" id="loginNombreInput" class="input-field" placeholder="Ej. Carlos Hernández / Leonardo" required>
+                    
+                    <label style="font-size: 0.88rem; font-weight: bold;">Contraseña:</label>
+                    <input type="password" id="loginPassInput" class="input-field" placeholder="••••" required>
+                </div>
+                <button type="submit" class="btn btn-purple" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">
+                    Ingresar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="modalAdminPass">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalAdminPass')">&times;</span>
+            <h3 style="color: var(--primary-dark); margin-bottom: 15px;">Acceso Administrador</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Ingrese el código de seguridad (Clave: <strong>1234</strong>):</p>
+            <input type="password" id="adminCodeInput" class="input-field" placeholder="••••" style="text-align: center; font-size: 1.2rem;">
+            <button class="btn btn-purple" style="width: 100%; justify-content: center;" onclick="validarAdmin()">Verificar Clave</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalMateria">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalMateria')">&times;</span>
+            <h3 id="materiaModalTitle" style="color: var(--primary-dark); margin-bottom: 15px;">Gestión de Horario</h3>
+            <form onsubmit="guardarMateria(event)">
+                <input type="hidden" id="materiaEditIndex">
+                <input type="hidden" id="materiaTargetRole">
+                <div style="text-align: left;">
+                    <label style="font-size: 0.85rem; font-weight: bold;">Día de la semana:</label>
+                    <select id="matDia" class="input-field">
+                        <option value="Lunes">Lunes</option>
+                        <option value="Martes">Martes</option>
+                        <option value="Miércoles">Miércoles</option>
+                        <option value="Jueves">Jueves</option>
+                        <option value="Viernes">Viernes</option>
+                    </select>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Materia:</label>
+                    <input type="text" id="matMateria" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Docente / Licenciatura:</label>
+                    <input type="text" id="matDocenteLic" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Edificio y Aula:</label>
+                    <input type="text" id="matAula" class="input-field" placeholder="Salón 109" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Horario:</label>
+                    <input type="text" id="matHorario" class="input-field" placeholder="08:00 AM - 10:00 AM" required>
+                </div>
+                <button type="submit" class="btn btn-purple" style="width: 100%; justify-content: center; margin-top: 10px;">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="modalEditarMapa">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalEditarMapa')">&times;</span>
+            <h3 style="color: var(--primary-dark); margin-bottom: 15px;"><i class="fa-solid fa-map-location-dot"></i> Editor de Espacios del Mapa</h3>
+            <form onsubmit="guardarDatosMapa(event)">
+                <div style="text-align: left;">
+                    <label style="font-size: 0.85rem; font-weight: bold;">Seleccionar Salón o Área:</label>
+                    <select id="selectMapKey" class="input-field" onchange="cargarDatosHotspotSeleccionado()">
+                        <option value="hs-audiovisual">Salón Audiovisual</option>
+                        <option value="hs-juzgado">Juzgado de Práctica</option>
+                        <option value="hs-s110">Salón 110</option>
+                        <option value="hs-s109">Salón 109</option>
+                        <option value="hs-auditorio">Auditorio Principal</option>
+                        <option value="hs-explanada2">Explanada 2</option>
+                        <option value="hs-cancha">Cancha Deportiva</option>
+                        <option value="hs-explanada1">Explanada 1</option>
+                        <option value="hs-s108">Salón 108</option>
+                        <option value="hs-s107">Salón 107</option>
+                        <option value="hs-s106">Salón 106</option>
+                        <option value="hs-s105">Salón 105</option>
+                        <option value="hs-sanitarios">Sanitarios (H / M)</option>
+                        <option value="hs-s104">Salón 104</option>
+                        <option value="hs-s103">Salón 103</option>
+                        <option value="hs-s102">Salón 102</option>
+                        <option value="hs-s101">Salón 101</option>
+                    </select>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Nombre / Título del Espacio:</label>
+                    <input type="text" id="mapFieldTitulo" class="input-field" placeholder="Ej. Salón 109" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Estado / Disponibilidad:</label>
+                    <select id="mapFieldEstado" class="input-field">
+                        <option value="Disponible ⚪">Disponible ⚪</option>
+                        <option value="Ocupado 🟢">Ocupado 🟢</option>
+                        <option value="Evento Magna 🟡">Evento Magna 🟡</option>
+                        <option value="En Uso 🏀">En Uso 🏀</option>
+                        <option value="Mantenimiento 🛠️">Mantenimiento 🛠️</option>
+                    </select>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Materia / Actividad:</label>
+                    <input type="text" id="mapFieldMateria" class="input-field" placeholder="Ej. Programación Web" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Profesor / Encargado:</label>
+                    <input type="text" id="mapFieldProfesor" class="input-field" placeholder="Ej. Ing. Carlos Hernández" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Grupo / Detalles Adicionales:</label>
+                    <input type="text" id="mapFieldGrupo" class="input-field" placeholder="Ej. ISC-401" required>
+                </div>
+                <button type="submit" class="btn btn-purple" style="width: 100%; justify-content: center; margin-top: 10px;"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios en el Mapa</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="modalAgregarNuevoAdmin">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalAgregarNuevoAdmin')">&times;</span>
+            <h3 id="modalAgregarTitulo" style="color: var(--primary-dark); margin-bottom: 15px;">Agregar Nuevo Registro</h3>
+            <form onsubmit="guardarNuevoRegistroAdmin(event)">
+                <div style="text-align: left;">
+                    <label style="font-size: 0.85rem; font-weight: bold;">Nombre Completo / Usuario:</label>
+                    <input type="text" id="addNombre" class="input-field" placeholder="Ej. Juan Pérez" required>
+
+                    <div id="fieldMatriculaBox" style="display: none;">
+                        <label style="font-size: 0.85rem; font-weight: bold;">Matrícula:</label>
+                        <input type="text" id="addMatricula" class="input-field" placeholder="2026-CUVA-099">
+                    </div>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;" id="lblCarreraMateria">Materia / Carrera:</label>
+                    <input type="text" id="addCarreraMateria" class="input-field" placeholder="Ingeniería en Sistemas / Programación" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Edificio y Aula:</label>
+                    <input type="text" id="addAula" class="input-field" placeholder="Salón 101" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Horario Oficial:</label>
+                    <input type="text" id="addHorario" class="input-field" placeholder="08:00 AM - 01:00 PM" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Estatus de Asistencia Inicial:</label>
+                    <select id="addAsistencia" class="input-field">
+                        <option value="Presente">Presente / A tiempo</option>
+                        <option value="Retardo">Retardo</option>
+                        <option value="Falta">Falta / Ausente</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-green" style="width: 100%; justify-content: center; margin-top: 10px;"><i class="fa-solid fa-floppy-disk"></i> Guardar en Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="modalEditarCualquierDato">
+        <div class="modal-card">
+            <span class="close-icon" onclick="closeModal('modalEditarCualquierDato')">&times;</span>
+            <h3 style="color: var(--primary-dark); margin-bottom: 15px;">Editar Datos y Asistencia</h3>
+            <form onsubmit="guardarEdicionTotal(event)">
+                <input type="hidden" id="editTotalTipo">
+                <input type="hidden" id="editTotalIndex">
+                <div style="text-align: left;">
+                    <label style="font-size: 0.85rem; font-weight: bold;">Nombre / Usuario:</label>
+                    <input type="text" id="editFieldNombre" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Materia / Carrera:</label>
+                    <input type="text" id="editFieldCarrera" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Aula / Edificio:</label>
+                    <input type="text" id="editFieldAula" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Horario Completo:</label>
+                    <input type="text" id="editFieldHorario" class="input-field" required>
+
+                    <label style="font-size: 0.85rem; font-weight: bold;">Estatus de Asistencia:</label>
+                    <select id="editFieldAsistencia" class="input-field">
+                        <option value="Presente">Presente / A Tiempo</option>
+                        <option value="Retardo">Retardo</option>
+                        <option value="Falta">Falta / Ausente</option>
+                    </select>
+
+                    <div id="editProfeJustificacionGroup">
+                        <label style="font-size: 0.85rem; font-weight: bold;">Hora de Salida Registrada:</label>
+                        <input type="text" id="editFieldHoraSalida" class="input-field" placeholder="Ej. 01:30 PM">
+
+                        <label style="font-size: 0.85rem; font-weight: bold;">Razón / Justificación Salida:</label>
+                        <textarea id="editFieldJustificacion" class="input-field" style="height: 60px;"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-purple" style="width: 100%; justify-content: center; margin-top: 10px;">Guardar Todo</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Centro Universitario Valle de Anáhuac - Plantel Coacalco. Todos los derechos reservados. | 
+        <a href="manual.html" target="_blank" style="color: #D4AF37; text-decoration: underline;">Manual de Usuario Oficial</a>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        let adminMode = false;
+        let listaAdminActual = 'profesores';
+
+        let mapaHotspotsDB = JSON.parse(localStorage.getItem('cuva_mapa_db_v3')) || {
+            'hs-audiovisual': { titulo: 'Salón Audiovisual', estado: 'Ocupado 🟢', materia: 'Proyecciones y Conferencias', profesor: 'Coordinación Académica', grupo: 'N/A' },
+            'hs-juzgado': { titulo: 'Juzgado de Práctica', estado: 'Ocupado 🟢', materia: 'Práctica de Juicios Orales', profesor: 'Lic. Fernando Reyes', grupo: 'DER-601' },
+            'hs-s110': { titulo: 'Salón 110', estado: 'Ocupado 🟢', materia: 'Criminología I', profesor: 'Mtra. Laura Gómez', grupo: 'CRM-201' },
+            'hs-s109': { titulo: 'Salón 109', estado: 'Ocupado 🟢', materia: 'Programación Web', profesor: 'Ing. Carlos Hernández', grupo: 'ISC-401' },
+            'hs-auditorio': { titulo: 'Auditorio Principal', estado: 'Evento Magna 🟡', materia: 'Conferencia Anual CUVA', profesor: 'Dirección General', grupo: 'Aforo: 250' },
+            'hs-explanada2': { titulo: 'Explanada 2', estado: 'Disponible ⚪', materia: 'Recreativa y Eventos Cívicos', profesor: 'General', grupo: 'N/A' },
+            'hs-cancha': { titulo: 'Cancha Deportiva', estado: 'En Uso 🏀', materia: 'Torneo Interescolar Básquetbol', profesor: 'Deportes', grupo: 'Todos' },
+            'hs-explanada1': { titulo: 'Explanada 1', estado: 'Disponible ⚪', materia: 'Punto de Reunión Principal', profesor: 'General', grupo: 'N/A' },
+            'hs-s108': { titulo: 'Salón 108', estado: 'Ocupado 🟢', materia: 'Contaduría Pública', profesor: 'C.P. Mario Silva', grupo: 'CON-201' },
+            'hs-s107': { titulo: 'Salón 107', estado: 'Ocupado 🟢', materia: 'Administración', profesor: 'Lic. Patricia Reyes', grupo: 'ADM-401' },
+            'hs-s106': { titulo: 'Salón 106', estado: 'Ocupado 🟢', materia: 'Derecho Penal', profesor: 'Lic. Jorge Morales', grupo: 'DER-201' },
+            'hs-s105': { titulo: 'Salón 105', estado: 'Ocupado 🟢', materia: 'Redes de Cómputo', profesor: 'Ing. Fernando Silva', grupo: 'ISC-601' },
+            'hs-sanitarios': { titulo: 'Sanitarios (H / M)', estado: 'Disponible ⚪', materia: 'Servicios Sanitarios', profesor: 'Mantenimiento', grupo: 'H / M' },
+            'hs-s104': { titulo: 'Salón 104', estado: 'Disponible ⚪', materia: 'Libre', profesor: 'Ninguno', grupo: 'N/A' },
+            'hs-s103': { titulo: 'Salón 103', estado: 'Ocupado 🟢', materia: 'Bases de Datos', profesor: 'Ing. Sofía Ramírez', grupo: 'ISC-501' },
+            'hs-s102': { titulo: 'Salón 102', estado: 'Ocupado 🟢', materia: 'Estructura de Datos', profesor: 'Mtra. Mariana López', grupo: 'ISC-301' },
+            'hs-s101': { titulo: 'Salón 101', estado: 'Ocupado 🟢', materia: 'Matemáticas Discretas', profesor: 'Mtro. Roberto Gómez', grupo: 'ISC-101' }
+        };
+
+        let horarioProfesorDB = JSON.parse(localStorage.getItem('cuva_h_profe_v3')) || [
+            { dia: "Lunes", materia: "Programación Web", docLic: "Ingeniería en Sistemas", aula: "Salón 109", horario: "08:00 AM - 10:00 AM" },
+            { dia: "Martes", materia: "Estructura de Datos", docLic: "Ingeniería en Sistemas", aula: "Salón 102", horario: "10:00 AM - 12:00 PM" },
+            { dia: "Miércoles", materia: "Bases de Datos", docLic: "Ingeniería en Sistemas", aula: "Salón 103", horario: "08:00 AM - 10:00 AM" },
+            { dia: "Jueves", materia: "Redes de Cómputo", docLic: "Ingeniería en Sistemas", aula: "Salón 105", horario: "10:00 AM - 12:00 PM" },
+            { dia: "Viernes", materia: "Matemáticas Discretas", docLic: "Ingeniería en Sistemas", aula: "Salón 101", horario: "08:00 AM - 10:00 AM" }
+        ];
+
+        let horarioEstudianteDB = JSON.parse(localStorage.getItem('cuva_h_est_v3')) || [
+            { dia: "Lunes", materia: "Programación Web", docLic: "Ing. Carlos Hernández", aula: "Salón 109", horario: "08:00 AM - 10:00 AM" },
+            { dia: "Martes", materia: "Estructura de Datos", docLic: "Mtra. Mariana López", aula: "Salón 102", horario: "10:00 AM - 12:00 PM" },
+            { dia: "Miércoles", materia: "Bases de Datos", docLic: "Ing. Sofía Ramírez", aula: "Salón 103", horario: "08:00 AM - 10:00 AM" },
+            { dia: "Jueves", materia: "Derecho Penal", docLic: "Lic. Jorge Morales", aula: "Salón 106", horario: "10:00 AM - 12:00 PM" },
+            { dia: "Viernes", materia: "Administración", docLic: "Lic. Patricia Reyes", aula: "Salón 107", horario: "08:00 AM - 10:00 AM" }
+        ];
+
+        let listaProfesoresDB = JSON.parse(localStorage.getItem('cuva_l_profe_v3')) || [
+            { id: 1, nombre: "Carlos Hernández", pass: "1234", materia: "Programación Web", aula: "Salón 109", horario: "08:00 AM - 02:00 PM", asistencia: "Presente", horaSalida: "02:00 PM", justificacion: "N/A" },
+            { id: 2, nombre: "Mariana López", pass: "1234", materia: "Estructura de Datos", aula: "Salón 102", horario: "09:00 AM - 03:00 PM", asistencia: "Presente", horaSalida: "03:00 PM", justificacion: "N/A" },
+            { id: 3, nombre: "Sofía Ramírez", pass: "1234", materia: "Bases de Datos", aula: "Salón 103", horario: "08:00 AM - 01:00 PM", asistencia: "Presente", horaSalida: "01:00 PM", justificacion: "N/A" },
+            { id: 4, nombre: "Fernando Silva", pass: "1234", materia: "Redes de Cómputo", aula: "Salón 105", horario: "10:00 AM - 03:00 PM", asistencia: "Presente", horaSalida: "03:00 PM", justificacion: "N/A" },
+            { id: 5, nombre: "Jorge Morales", pass: "1234", materia: "Derecho Penal", aula: "Salón 106", horario: "08:00 AM - 02:00 PM", asistencia: "Retardo", horaSalida: "--", justificacion: "Tráfico vial reportado" },
+            { id: 6, nombre: "Patricia Reyes", pass: "1234", materia: "Administración", aula: "Salón 107", horario: "09:00 AM - 02:00 PM", asistencia: "Presente", horaSalida: "02:00 PM", justificacion: "N/A" },
+            { id: 7, nombre: "Laura Gómez", pass: "1234", materia: "Criminología I", aula: "Salón 110", horario: "08:00 AM - 01:00 PM", asistencia: "Presente", horaSalida: "01:00 PM", justificacion: "N/A" }
+        ];
+
+        let listaAlumnosDB = JSON.parse(localStorage.getItem('cuva_l_alum_v3')) || [
+            { id: 101, nombre: "Leonardo Ortega Hernández", pass: "1234", matricula: "2026-CUVA-001", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 109", asistencia: "Presente" },
+            { id: 102, nombre: "Ana Sofía Martínez", pass: "1234", matricula: "2026-CUVA-002", carrera: "Administración de Empresas", horario: "08:00 AM - 01:00 PM", aula: "Salón 107", asistencia: "Presente" },
+            { id: 103, nombre: "Diego Alejandro Torres", pass: "1234", matricula: "2026-CUVA-003", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 109", asistencia: "Presente" },
+            { id: 104, nombre: "Valeria Mendoza Cruz", pass: "1234", matricula: "2026-CUVA-004", carrera: "Derecho", horario: "08:00 AM - 01:00 PM", aula: "Salón 106", asistencia: "Presente" },
+            { id: 105, nombre: "José Luis Ramírez", pass: "1234", matricula: "2026-CUVA-005", carrera: "Criminología", horario: "08:00 AM - 01:00 PM", aula: "Salón 110", asistencia: "Retardo" },
+            { id: 106, nombre: "Camila Herrera Díaz", pass: "1234", matricula: "2026-CUVA-006", carrera: "Contaduría Pública", horario: "08:00 AM - 01:00 PM", aula: "Salón 108", asistencia: "Presente" },
+            { id: 107, nombre: "Sebastián Castro Ruiz", pass: "1234", matricula: "2026-CUVA-007", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 102", asistencia: "Presente" },
+            { id: 108, nombre: "Fernanda Vargas Soto", pass: "1234", matricula: "2026-CUVA-008", carrera: "Derecho", horario: "08:00 AM - 01:00 PM", aula: "Juzgado de Práctica", asistencia: "Presente" },
+            { id: 109, nombre: "Mateo Jiménez Flores", pass: "1234", matricula: "2026-CUVA-009", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 103", asistencia: "Presente" },
+            { id: 110, nombre: "Ximena Morales Ortiz", pass: "1234", matricula: "2026-CUVA-010", carrera: "Administración de Empresas", horario: "08:00 AM - 01:00 PM", aula: "Salón 107", asistencia: "Falta" },
+            { id: 111, nombre: "Ángel Gabriel Navarro", pass: "1234", matricula: "2026-CUVA-011", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 105", asistencia: "Presente" },
+            { id: 112, nombre: "Daniela Ríos Paredes", pass: "1234", matricula: "2026-CUVA-012", carrera: "Criminología", horario: "08:00 AM - 01:00 PM", aula: "Salón 110", asistencia: "Presente" },
+            { id: 113, nombre: "Emiliano Guzmán Vega", pass: "1234", matricula: "2026-CUVA-013", carrera: "Contaduría Pública", horario: "08:00 AM - 01:00 PM", aula: "Salón 108", asistencia: "Presente" },
+            { id: 114, nombre: "Regina Salazar Peña", pass: "1234", matricula: "2026-CUVA-014", carrera: "Derecho", horario: "08:00 AM - 01:00 PM", aula: "Salón 106", asistencia: "Retardo" },
+            { id: 115, nombre: "Santiago Cortés Luna", pass: "1234", matricula: "2026-CUVA-015", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 101", asistencia: "Presente" },
+            { id: 116, nombre: "Natalia Domínguez Solís", pass: "1234", matricula: "2026-CUVA-016", carrera: "Administración de Empresas", horario: "08:00 AM - 01:00 PM", aula: "Salón 107", asistencia: "Presente" },
+            { id: 117, nombre: "Iker Adrián Méndez", pass: "1234", matricula: "2026-CUVA-017", carrera: "Ingeniería en Sistemas", horario: "08:00 AM - 01:00 PM", aula: "Salón 109", asistencia: "Presente" },
+            { id: 118, nombre: "Renata Carrillo Campos", pass: "1234", matricula: "2026-CUVA-018", carrera: "Criminología", horario: "08:00 AM - 01:00 PM", aula: "Salón 110", asistencia: "Presente" },
+            { id: 119, nombre: "Bruno Acosta Medina", pass: "1234", matricula: "2026-CUVA-019", carrera: "Derecho", horario: "08:00 AM - 01:00 PM", aula: "Juzgado de Práctica", asistencia: "Presente" },
+            { id: 120, nombre: "Paulina Espinoza Chávez", pass: "1234", matricula: "2026-CUVA-020", carrera: "Contaduría Pública", horario: "08:00 AM - 01:00 PM", aula: "Salón 108", asistencia: "Presente" }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const tpl = document.getElementById('tplMapaRealAnahuac');
+            if(tpl) {
+                document.getElementById('mapaProfesorContent').appendChild(tpl.content.cloneNode(true));
+                document.getElementById('mapaEstudianteContent').appendChild(tpl.content.cloneNode(true));
+                document.getElementById('mapaAdminContent').appendChild(tpl.content.cloneNode(true));
+                actualizarTooltipsMapas();
+            }
+        });
+
+        function actualizarTooltipsMapas() {
+            document.querySelectorAll('.blueprint-container').forEach(container => {
+                for (const [id, datos] of Object.entries(mapaHotspotsDB)) {
+                    const hotspot = container.querySelector(`.${id}`);
+                    if (hotspot) {
+                        const tip = hotspot.querySelector('.tooltip');
+                        if (tip) {
+                            tip.innerHTML = `
+                                <strong style="color: #6366f1; font-size: 1rem;">${datos.titulo}</strong><br>
+                                <strong>Estado:</strong> ${datos.estado}<br>
+                                <strong>Materia / Actividad:</strong> ${datos.materia}<br>
+                                <strong>Profesor / Encargado:</strong> ${datos.profesor}<br>
+                                <strong>Grupo / Detalles:</strong> ${datos.grupo}
+                            `;
+                        }
+                    }
+                }
+            });
+        }
+
+        function abrirApartadoModificarMapa() {
+            const tbody = document.getElementById('tbodyEditorMasivoMapa');
+            tbody.innerHTML = '';
+
+            for (const [key, datos] of Object.entries(mapaHotspotsDB)) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <input type="text" class="table-map-input" id="mass_titulo_${key}" value="${datos.titulo}" style="font-weight:bold;">
+                    </td>
+                    <td>
+                        <select class="table-map-input" id="mass_estado_${key}">
+                            <option value="Disponible ⚪" ${datos.estado === 'Disponible ⚪' ? 'selected' : ''}>Disponible ⚪</option>
+                            <option value="Ocupado 🟢" ${datos.estado === 'Ocupado 🟢' ? 'selected' : ''}>Ocupado 🟢</option>
+                            <option value="Evento Magna 🟡" ${datos.estado === 'Evento Magna 🟡' ? 'selected' : ''}>Evento Magna 🟡</option>
+                            <option value="En Uso 🏀" ${datos.estado === 'En Uso 🏀' ? 'selected' : ''}>En Uso 🏀</option>
+                            <option value="Mantenimiento 🛠️" ${datos.estado === 'Mantenimiento 🛠️' ? 'selected' : ''}>Mantenimiento 🛠️</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" class="table-map-input" id="mass_materia_${key}" value="${datos.materia}">
+                    </td>
+                    <td>
+                        <input type="text" class="table-map-input" id="mass_profesor_${key}" value="${datos.profesor}">
+                    </td>
+                    <td>
+                        <input type="text" class="table-map-input" id="mass_grupo_${key}" value="${datos.grupo}">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            showView('modificarMapaView');
+        }
+
+        function guardarTodoElMapaMasivo() {
+            for (const key of Object.keys(mapaHotspotsDB)) {
+                mapaHotspotsDB[key] = {
+                    titulo: document.getElementById(`mass_titulo_${key}`).value,
+                    estado: document.getElementById(`mass_estado_${key}`).value,
+                    materia: document.getElementById(`mass_materia_${key}`).value,
+                    profesor: document.getElementById(`mass_profesor_${key}`).value,
+                    grupo: document.getElementById(`mass_grupo_${key}`).value
+                };
+            }
+
+            localStorage.setItem('cuva_mapa_db_v3', JSON.stringify(mapaHotspotsDB));
+            actualizarTooltipsMapas();
+            alert('¡Todos los espacios del mapa se han actualizado y guardado permanentemente!');
+            showView('panelAdminGeneralView');
+            document.getElementById('croquisAdminBox').classList.add('active');
+        }
+
+        function abrirModalEditarMapa() {
+            cargarDatosHotspotSeleccionado();
+            openModal('modalEditarMapa');
+        }
+
+        function cargarDatosHotspotSeleccionado() {
+            const key = document.getElementById('selectMapKey').value;
+            const datos = mapaHotspotsDB[key];
+            if (datos) {
+                document.getElementById('mapFieldTitulo').value = datos.titulo || '';
+                document.getElementById('mapFieldEstado').value = datos.estado || 'Disponible ⚪';
+                document.getElementById('mapFieldMateria').value = datos.materia || '';
+                document.getElementById('mapFieldProfesor').value = datos.profesor || '';
+                document.getElementById('mapFieldGrupo').value = datos.grupo || '';
+            }
+        }
+
+        function guardarDatosMapa(e) {
+            e.preventDefault();
+            const key = document.getElementById('selectMapKey').value;
+
+            mapaHotspotsDB[key] = {
+                titulo: document.getElementById('mapFieldTitulo').value,
+                estado: document.getElementById('mapFieldEstado').value,
+                materia: document.getElementById('mapFieldMateria').value,
+                profesor: document.getElementById('mapFieldProfesor').value,
+                grupo: document.getElementById('mapFieldGrupo').value
+            };
+
+            localStorage.setItem('cuva_mapa_db_v3', JSON.stringify(mapaHotspotsDB));
+            actualizarTooltipsMapas();
+            closeModal('modalEditarMapa');
+            alert('¡Datos del espacio en el mapa guardados permanentemente!');
+        }
+
+        function guardarEnLocalStorage() {
+            localStorage.setItem('cuva_h_profe_v3', JSON.stringify(horarioProfesorDB));
+            localStorage.setItem('cuva_h_est_v3', JSON.stringify(horarioEstudianteDB));
+            localStorage.setItem('cuva_l_profe_v3', JSON.stringify(listaProfesoresDB));
+            localStorage.setItem('cuva_l_alum_v3', JSON.stringify(listaAlumnosDB));
+        }
+
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slider-bg');
+        setInterval(() => {
+            if(slides.length === 0) return;
+            slides[slideIndex].classList.remove('active');
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add('active');
+        }, 3000);
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function toggleMapa(idBox) {
+            const mapa = document.getElementById(idBox);
+            if(mapa) mapa.classList.toggle('active');
+        }
+
+        function switchLoginModal(tipo) {
+            closeModal('modalSeleccionRol');
+            document.getElementById('loginTipoRol').value = tipo;
+            document.getElementById('loginTitle').textContent = tipo === 'profesor' ? 'Iniciar Sesión - Docentes' : 'Acceso Estudiantes';
+            document.getElementById('loginNombreInput').value = '';
+            document.getElementById('loginPassInput').value = '';
+            openModal('modalLogin');
+        }
+
+        function accesoDirectoAdminModal() {
+            closeModal('modalSeleccionRol');
+            openModal('modalAdminPass');
+        }
+
+        function toggleAdminAuth() {
+            if (adminMode) setAdminMode(false);
+            else openModal('modalAdminPass');
+        }
+
+        function validarAdmin() {
+            if (document.getElementById('adminCodeInput').value === '1234') {
+                closeModal('modalAdminPass');
+                document.getElementById('adminCodeInput').value = '';
+                setAdminMode(true);
+                showView('panelAdminGeneralView');
+                renderAdminLista('profesores');
+            } else {
+                alert('Código de administrador incorrecto.');
+            }
+        }
+
+        function setAdminMode(enable) {
+            adminMode = enable;
+            const body = document.body;
+            const btn = document.getElementById('btnAdminMain');
+            const banner = document.getElementById('adminBanner');
+            const editMapBtns = document.querySelectorAll('.btn-edit-map');
+
+            const editables = ['headerTitle', 'headerSubtitle', 'heroTitle', 'heroSubtitle', 'secTitleOferta', 'card1Title', 'card1Desc', 'card2Title', 'card2Desc', 'card3Title', 'card3Desc'];
+
+            if (enable) {
+                body.classList.add('admin-mode');
+                banner.style.display = 'block';
+                btn.className = 'btn btn-red';
+                btn.innerHTML = '<i class="fa-solid fa-lock-open"></i> Salir Admin';
+                editMapBtns.forEach(b => b.style.display = 'inline-flex');
+                editables.forEach(id => { if(document.getElementById(id)) document.getElementById(id).contentEditable = "true"; });
+            } else {
+                body.classList.remove('admin-mode');
+                banner.style.display = 'none';
+                btn.className = 'btn btn-admin';
+                btn.innerHTML = '<i class="fa-solid fa-lock"></i> Admin';
+                editMapBtns.forEach(b => b.style.display = 'none');
+                editables.forEach(id => { if(document.getElementById(id)) document.getElementById(id).contentEditable = "false"; });
+            }
+        }
+
+        function procesarLogin(e) {
+            e.preventDefault();
+            const nombreIngresado = document.getElementById('loginNombreInput').value.trim();
+            const passIngresada = document.getElementById('loginPassInput').value.trim();
+            const tipo = document.getElementById('loginTipoRol').value;
+            const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (passIngresada !== '1234') {
+                alert('Contraseña incorrecta. La contraseña institucional es 1234.');
+                return;
+            }
+
+            if (tipo === 'profesor') {
+                const profeEncontrado = listaProfesoresDB.find(p =>
+                    p.nombre.toLowerCase().includes(nombreIngresado.toLowerCase())
+                );
+                if (!profeEncontrado) {
+                    alert('Profesor no encontrado en el registro. Verifica tu nombre.');
+                    return;
+                }
+                closeModal('modalLogin');
+                document.getElementById('profNombre').textContent = profeEncontrado.nombre;
+                document.getElementById('profHoraEntrada').textContent = horaActual;
+                cargarHorario('profesor', 'hoy');
+                showView('panelProfesorView');
+            } else {
+                const alumnoEncontrado = listaAlumnosDB.find(a =>
+                    a.nombre.toLowerCase().includes(nombreIngresado.toLowerCase())
+                );
+                if (!alumnoEncontrado) {
+                    alert('Estudiante no encontrado en el registro. Verifica tu nombre.');
+                    return;
+                }
+                closeModal('modalLogin');
+                document.getElementById('estNombre').textContent = alumnoEncontrado.nombre;
+                document.getElementById('estMatriculaDisplay').textContent = alumnoEncontrado.matricula;
+                document.getElementById('estHoraEntrada').textContent = horaActual;
+                cargarHorario('estudiante', 'hoy');
+                showView('panelEstudianteView');
+            }
+        }
+
+        function cerrarSesion() { showView('inicioView'); }
+
+        function registrarSalida(tipo) {
+            const hora = document.getElementById('profHoraSalida').value;
+            if(!hora) { alert('Ingrese la hora de salida.'); return; }
+
+            const motivo = document.getElementById('profMotivo').value;
+            const nombreActual = document.getElementById('profNombre').textContent;
+
+            if(hora < "14:00" && !motivo) {
+                document.getElementById('profMotivoBox').style.display = 'block';
+                alert('Hora antes del límite permitido (2:00 PM). Indique la razón de su salida temprana.');
+                return;
+            }
+
+            const idx = listaProfesoresDB.findIndex(p => p.nombre === nombreActual);
+            if(idx !== -1) {
+                listaProfesoresDB[idx].horaSalida = hora;
+                if(motivo) listaProfesoresDB[idx].justificacion = motivo;
+                guardarEnLocalStorage();
+            }
+
+            alert('Salida y justificación registradas correctamente en el sistema.');
+            document.getElementById('profMotivoBox').style.display = 'none';
+        }
+
+        function cargarHorario(rol, modo) {
+            const tbody = document.getElementById(rol === 'profesor' ? 'tbodyHorarioProfesor' : 'tbodyHorarioEstudiante');
+            const data = rol === 'profesor' ? horarioProfesorDB : horarioEstudianteDB;
+            tbody.innerHTML = '';
+
+            const listaFiltrada = modo === 'hoy' ? data.filter(d => d.dia === 'Lunes' || d.dia === 'Martes') : data;
+
+            listaFiltrada.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.dia}</strong></td>
+                    <td>${item.materia}</td>
+                    <td>${item.docLic}</td>
+                    <td>${item.aula}</td>
+                    <td>${item.horario}</td>
+                    <td>
+                        <button class="btn btn-edit" onclick="editarMateria('${rol}', ${index})"><i class="fa-solid fa-pen"></i> Editar</button>
+                        <button class="btn btn-delete" onclick="borrarMateria('${rol}', ${index})"><i class="fa-solid fa-trash"></i> Borrar</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openAddMateriaModal(rol) {
+            document.getElementById('materiaEditIndex').value = "-1";
+            document.getElementById('materiaTargetRole').value = rol;
+            document.getElementById('matMateria').value = "";
+            document.getElementById('matDocenteLic').value = "";
+            document.getElementById('matAula').value = "";
+            document.getElementById('matHorario').value = "";
+            openModal('modalMateria');
+        }
+
+        function editarMateria(rol, index) {
+            const data = rol === 'profesor' ? horarioProfesorDB[index] : horarioEstudianteDB[index];
+            document.getElementById('materiaEditIndex').value = index;
+            document.getElementById('materiaTargetRole').value = rol;
+            document.getElementById('matDia').value = data.dia;
+            document.getElementById('matMateria').value = data.materia;
+            document.getElementById('matDocenteLic').value = data.docLic;
+            document.getElementById('matAula').value = data.aula;
+            document.getElementById('matHorario').value = data.horario;
+            openModal('modalMateria');
+        }
+
+        function borrarMateria(rol, index) {
+            if (confirm("¿Deseas borrar esta clase del horario?")) {
+                if (rol === 'profesor') horarioProfesorDB.splice(index, 1);
+                else horarioEstudianteDB.splice(index, 1);
+                guardarEnLocalStorage();
+                cargarHorario(rol, 'semana');
+            }
+        }
+
+        function guardarMateria(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('materiaEditIndex').value);
+            const rol = document.getElementById('materiaTargetRole').value;
+
+            const item = {
+                dia: document.getElementById('matDia').value,
+                materia: document.getElementById('matMateria').value,
+                docLic: document.getElementById('matDocenteLic').value,
+                aula: document.getElementById('matAula').value,
+                horario: document.getElementById('matHorario').value
+            };
+
+            const targetDB = rol === 'profesor' ? horarioProfesorDB : horarioEstudianteDB;
+
+            if (index === -1) targetDB.push(item);
+            else targetDB[index] = item;
+
+            guardarEnLocalStorage();
+            closeModal('modalMateria');
+            cargarHorario(rol, 'semana');
+        }
+
+        function renderAdminLista(tipo) {
+            listaAdminActual = tipo;
+            const thead = document.getElementById('theadAdminControl');
+            const tbody = document.getElementById('tbodyAdminControl');
+            const btnAgregar = document.getElementById('btnAgregarNuevoAdmin');
+
+            tbody.innerHTML = '';
+            btnAgregar.innerHTML = `<i class="fa-solid fa-user-plus"></i> Agregar Nuevo ${tipo === 'profesores' ? 'Profesor' : 'Alumno'}`;
+
+            if (tipo === 'profesores') {
+                thead.innerHTML = `
+                    <tr>
+                        <th>Profesor</th>
+                        <th>Asistencia</th>
+                        <th>Materia / Especialidad</th>
+                        <th>Aula</th>
+                        <th>Salida Real</th>
+                        <th>Razón / Justificación Salida</th>
+                        <th>Acción</th>
+                    </tr>
+                `;
+                listaProfesoresDB.forEach((prof, idx) => {
+                    let badgeClass = prof.asistencia === 'Presente' ? 'badge-green' : (prof.asistencia === 'Retardo' ? 'badge-yellow' : 'badge-red');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${prof.nombre}</strong></td>
+                        <td><span class="badge ${badgeClass}">${prof.asistencia}</span></td>
+                        <td>${prof.materia}</td>
+                        <td>${prof.aula}</td>
+                        <td>${prof.horaSalida || '--'}</td>
+                        <td><em style="color:#555;">${prof.justificacion || 'N/A'}</em></td>
+                        <td>
+                            <button class="btn btn-edit" onclick="abrirModalEditTotal('profesores', ${idx})"><i class="fa-solid fa-pen"></i> Editar</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } else {
+                thead.innerHTML = `
+                    <tr>
+                        <th>#</th>
+                        <th>Alumno</th>
+                        <th>Asistencia</th>
+                        <th>Carrera / Licenciatura</th>
+                        <th>Aula</th>
+                        <th>Horario</th>
+                        <th>Acciones</th>
+                    </tr>
+                `;
+                listaAlumnosDB.forEach((alu, idx) => {
+                    let badgeClass = 'badge-green';
+                    if (alu.asistencia === 'Retardo') badgeClass = 'badge-yellow';
+                    if (alu.asistencia === 'Falta') badgeClass = 'badge-red';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${idx + 1}</strong></td>
+                        <td><strong>${alu.nombre}</strong><br><small>${alu.matricula}</small></td>
+                        <td><span class="badge ${badgeClass}">${alu.asistencia}</span></td>
+                        <td>${alu.carrera}</td>
+                        <td>${alu.aula}</td>
+                        <td>${alu.horario}</td>
+                        <td>
+                            <div style="display:flex; gap:8px;">
+                                <button class="btn btn-edit" onclick="abrirModalEditTotal('alumnos', ${idx})"><i class="fa-solid fa-pen"></i> Editar</button>
+                                <button class="btn btn-red" onclick="enviarReporteGmail('${alu.nombre}', '${alu.matricula}', '${alu.carrera}')">
+                                    <i class="fa-solid fa-envelope"></i> Reportar
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        function abrirModalAgregarNuevoAdmin() {
+            document.getElementById('addNombre').value = '';
+            document.getElementById('addCarreraMateria').value = '';
+            document.getElementById('addAula').value = '';
+            document.getElementById('addHorario').value = '';
+
+            if (listaAdminActual === 'profesores') {
+                document.getElementById('modalAgregarTitulo').innerText = 'Agregar Nuevo Profesor';
+                document.getElementById('lblCarreraMateria').innerText = 'Materia / Especialidad:';
+                document.getElementById('fieldMatriculaBox').style.display = 'none';
+            } else {
+                document.getElementById('modalAgregarTitulo').innerText = 'Agregar Nuevo Alumno';
+                document.getElementById('lblCarreraMateria').innerText = 'Carrera / Licenciatura:';
+                document.getElementById('addMatricula').value = `2026-CUVA-0${listaAlumnosDB.length + 1}`;
+                document.getElementById('fieldMatriculaBox').style.display = 'block';
+            }
+
+            openModal('modalAgregarNuevoAdmin');
+        }
+
+        function guardarNuevoRegistroAdmin(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('addNombre').value;
+            const carreraMat = document.getElementById('addCarreraMateria').value;
+            const aula = document.getElementById('addAula').value;
+            const horario = document.getElementById('addHorario').value;
+            const asistencia = document.getElementById('addAsistencia').value;
+
+            if (listaAdminActual === 'profesores') {
+                listaProfesoresDB.push({
+                    id: listaProfesoresDB.length + 1,
+                    nombre: nombre,
+                    pass: "1234",
+                    materia: carreraMat,
+                    aula: aula,
+                    horario: horario,
+                    asistencia: asistencia,
+                    horaSalida: "--",
+                    justificacion: "N/A"
+                });
+            } else {
+                const matricula = document.getElementById('addMatricula').value;
+                listaAlumnosDB.push({
+                    id: listaAlumnosDB.length + 101,
+                    nombre: nombre,
+                    pass: "1234",
+                    matricula: matricula,
+                    carrera: carreraMat,
+                    aula: aula,
+                    horario: horario,
+                    asistencia: asistencia
+                });
+            }
+
+            guardarEnLocalStorage();
+            closeModal('modalAgregarNuevoAdmin');
+            renderAdminLista(listaAdminActual);
+            alert(`¡Nuevo ${listaAdminActual === 'profesores' ? 'Profesor' : 'Alumno'} agregado y guardado permanentemente (Contraseña: 1234)!`);
+        }
+
+        function enviarReporteGmail(nombre, matricula, carrera) {
+            const correoDestino = "oehl090926hdfrrna7@soycecytem.mx";
+            const asunto = encodeURIComponent(`REPORTE INSTITUCIONAL DE RETARDO / AUSENCIA: Alumno ${nombre}`);
+            
+            const fechaHora = new Date().toLocaleString();
+            const mensajeBody = encodeURIComponent(
+                `REPORTE FORMAL DE ASISTENCIA ESCOLAR\n` +
+                `Centro Universitario Valle de Anáhuac - Plantel Coacalco\n\n` +
+                `• Alumno: ${nombre}\n` +
+                `• Matrícula: ${matricula}\n` +
+                `• Carrera: ${carrera}\n` +
+                `• Fecha y Hora: ${fechaHora}\n\n` +
+                `Atentamente,\nControl Escolar CUVA`
+            );
+
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${correoDestino}&su=${asunto}&body=${mensajeBody}`, '_blank');
+        }
+
+        function abrirModalEditTotal(tipo, index) {
+            const data = tipo === 'profesores' ? listaProfesoresDB[index] : listaAlumnosDB[index];
+            document.getElementById('editTotalTipo').value = tipo;
+            document.getElementById('editTotalIndex').value = index;
+
+            document.getElementById('editFieldNombre').value = data.nombre;
+            document.getElementById('editFieldCarrera').value = tipo === 'profesores' ? data.materia : data.carrera;
+            document.getElementById('editFieldAula').value = data.aula;
+            document.getElementById('editFieldHorario').value = data.horario;
+            document.getElementById('editFieldAsistencia').value = data.asistencia || 'Presente';
+
+            const profeJustGroup = document.getElementById('editProfeJustificacionGroup');
+            if (tipo === 'profesores') {
+                profeJustGroup.style.display = 'block';
+                document.getElementById('editFieldHoraSalida').value = data.horaSalida || '';
+                document.getElementById('editFieldJustificacion').value = data.justificacion || '';
+            } else {
+                profeJustGroup.style.display = 'none';
+            }
+
+            openModal('modalEditarCualquierDato');
+        }
+
+        function guardarEdicionTotal(e) {
+            e.preventDefault();
+            const tipo = document.getElementById('editTotalTipo').value;
+            const index = parseInt(document.getElementById('editTotalIndex').value);
+
+            const targetObj = tipo === 'profesores' ? listaProfesoresDB[index] : listaAlumnosDB[index];
+
+            targetObj.nombre = document.getElementById('editFieldNombre').value;
+            if (tipo === 'profesores') {
+                targetObj.materia = document.getElementById('editFieldCarrera').value;
+                targetObj.horaSalida = document.getElementById('editFieldHoraSalida').value;
+                targetObj.justificacion = document.getElementById('editFieldJustificacion').value;
+            } else {
+                targetObj.carrera = document.getElementById('editFieldCarrera').value;
+            }
+            targetObj.aula = document.getElementById('editFieldAula').value;
+            targetObj.horario = document.getElementById('editFieldHorario').value;
+            targetObj.asistencia = document.getElementById('editFieldAsistencia').value;
+
+            guardarEnLocalStorage();
+            closeModal('modalEditarCualquierDato');
+            renderAdminLista(tipo);
+            alert('¡Datos guardados permanentemente!');
+        }
+    </script>
+</body>
+</html>

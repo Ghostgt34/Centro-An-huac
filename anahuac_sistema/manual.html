@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario Oficial - Sistema Anáhuac (CUVA Coacalco)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4B0082;
+            --primary-dark: #2A004A;
+            --accent: #D4AF37;
+            --bg-light: #F4F5F8;
+            --text-dark: #212529;
+            --text-muted: #5A626A;
+            --border: #DEE2E6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 2px solid var(--accent);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+        }
+
+        .brand span {
+            font-size: 0.78rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-gold:hover {
+            background: #f1c40f;
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        /* LAYOUT PRINCIPAL CON ÍNDICE LATERAL */
+        .layout {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static !important;
+            }
+        }
+
+        /* ÍNDICE LATERAL */
+        .sidebar {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent);
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F3F5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 8px;
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .toc-list a:hover {
+            background: #F3E8FF;
+            color: var(--primary);
+        }
+
+        .toc-sub {
+            list-style: none;
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+
+        .toc-sub a {
+            font-weight: 400;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding: 4px 8px;
+        }
+
+        /* CONTENIDO DEL MANUAL */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .manual-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border-left: 6px solid var(--primary);
+        }
+
+        .manual-section.role-student { border-left-color: #28A745; }
+        .manual-section.role-teacher { border-left-color: #0D6EFD; }
+        .manual-section.role-admin   { border-left-color: #D4AF37; }
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .badge-general { background: #EFE6FA; color: var(--primary); }
+        .badge-student { background: #D4EDDA; color: #155724; }
+        .badge-teacher { background: #CFE2FF; color: #084298; }
+        .badge-admin   { background: #FFF3CD; color: #856404; }
+
+        .manual-section h2 {
+            font-size: 1.65rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .manual-section h3 {
+            font-size: 1.18rem;
+            color: var(--primary);
+            margin: 24px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-list {
+            margin: 12px 0 18px 20px;
+        }
+
+        .step-list li {
+            margin-bottom: 8px;
+        }
+
+        .tip-box {
+            background: #F8F9FA;
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 0.92rem;
+        }
+
+        /* SIMULADOR DE CAPTURAS DE PANTALLA DEL SISTEMA */
+        .screenshot-frame {
+            border: 2px solid #CBD5E1;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 18px 0;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            background: #F8F9FA;
+        }
+
+        .browser-bar {
+            background: #1E293B;
+            color: #CBD5E1;
+            padding: 8px 14px;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot-r { background: #EF4444; }
+        .dot-y { background: #F59E0B; }
+        .dot-g { background: #10B981; }
+
+        .screen-body {
+            padding: 18px;
+        }
+
+        .mock-navbar {
+            background: linear-gradient(135deg, #2A004A, #4B0082);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+
+        .mock-pill {
+            background: #D4AF37;
+            color: #2A004A;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.78rem;
+        }
+
+        .mock-card {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 0.85rem;
+        }
+
+        .mock-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .mock-table th {
+            background: #2A004A;
+            color: #fff;
+            padding: 7px 10px;
+            text-align: left;
+        }
+
+        .mock-table td {
+            border-bottom: 1px solid #E2E8F0;
+            padding: 7px 10px;
+            background: #fff;
+        }
+
+        .caption {
+            background: #EEF2F6;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            color: #475569;
+            border-top: 1px solid #CBD5E1;
+            font-style: italic;
+        }
+
+        .callout-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background: #DC3545;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            .sidebar, .header-btns { display: none; }
+            .layout { grid-template-columns: 1fr; }
+            .manual-section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div>
+                <h1>Manual de Usuario — Sistema - Anáhuac</h1>
+                <span>Centro Universitario Valle de Anáhuac • Plantel Coacalco</span>
+            </div>
+        </div>
+        <div class="header-btns">
+            <button onclick="window.print()" class="btn btn-gold"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+            <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Volver al Sistema</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- ÍNDICE NAVEGABLE -->
+        <aside class="sidebar">
+            <h2><i class="fa-solid fa-list-ul"></i> Índice del Manual</h2>
+            <ul class="toc-list">
+                <li>
+                    <a href="#introduccion">1. Introducción y Acceso</a>
+                    <ul class="toc-sub">
+                        <li><a href="#intro-req">1.1 Requisitos del sistema</a></li>
+                        <li><a href="#intro-inicio">1.2 Pantalla principal y roles</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#estudiante">2. Manual del Estudiante</a>
+                    <ul class="toc-sub">
+                        <li><a href="#est-login">2.1 Inicio de sesión</a></li>
+                        <li><a href="#est-asistencia">2.2 Registro de asistencia</a></li>
+                        <li><a href="#est-horario">2.3 Gestión de horario</a></li>
+                        <li><a href="#est-mapa">2.4 Consulta del mapa</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#docente">3. Manual del Profesor</a>
+                    <ul class="toc-sub">
+                        <li><a href="#doc-login">3.1 Ingreso docente</a></li>
+                        <li><a href="#doc-salida">3.2 Registro de salida</a></li>
+                        <li><a href="#doc-clases">3.3 Control de clases y mapa</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#admin">4. Manual del Administrador</a>
+                    <ul class="toc-sub">
+                        <li><a href="#adm-acceso">4.1 Activación modo Admin</a></li>
+                        <li><a href="#adm-usuarios">4.2 Gestión de alumnos/docentes</a></li>
+                        <li><a href="#adm-reportes">4.3 Reportes por Gmail</a></li>
+                        <li><a href="#adm-mapa">4.4 Editor general del mapa</a></li>
+                    </ul>
+                </li>
+                <li>
+                    
+                </li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO DETALLADO -->
+        <main class="content">
+
+            <!-- SECCIÓN 1: INTRODUCCIÓN -->
+            <section id="introduccion" class="manual-section">
+                <span class="role-badge badge-general">Información General</span>
+                <h2>1. Introducción al Sistema - Anáhuac</h2>
+                <p>
+                    <strong>Sistema - Anáhuac</strong> es la plataforma web oficial de gestión académica, operativa y espacial diseñada para el <strong>Centro Universitario Valle de Anáhuac (Plantel Coacalco)</strong>. Permite controlar asistencias, horarios, reportes institucionales y la disponibilidad de aulas en tiempo real mediante un plano arquitectónico interactivo.
+                </p>
+
+                <h3 id="intro-req"><i class="fa-solid fa-laptop-code"></i> 1.1 Requisitos y Persistencia de Datos</h3>
+                <ul class="step-list">
+                    <li><strong>Navegador compatible:</strong> Google Chrome, Microsoft Edge, Firefox o Safari actualizado.</li>
+                    <li><strong>Almacenamiento local (<code>localStorage</code>):</strong> Toda la información editada (horarios, registros de asistencia y estado de los salones en el mapa) se guarda automáticamente en el navegador sin perderse al recargar la página.</li>
+                    <li><strong>Archivos requeridos en la misma carpeta:</strong> <code>index.html</code>, <code>manual.html</code> y la imagen del plano <code>Planos Anahuac_2.png</code>.</li>
+                </ul>
+
+                <h3 id="intro-inicio"><i class="fa-solid fa-door-open"></i> 1.2 Pantalla Principal y Selección de Rol</h3>
+                <p>Al abrir el sistema visualizarás la portada institucional con el carrusel de fotografías del plantel y los botones principales:</p>
+
+                <div class="screenshot-frame">
+                    <div class="browser-bar">
+                        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+                        <span>index.html — Vista Principal (Landing Page)</span>
+                    </div>
+                    <div class="screen-body">
+                        <div class="mock-navbar">
+                            <div><strong>🎓 Centro Universitario Valle de Anáhuac</strong> <small style="color:#D4AF37;">PLANTEL COACALCO</small></div>
+                            <div style="display:flex; gap:8px;">
+                                <span style="border:1px solid #fff; padding:3px 8px; border-radius:5px; font-size:0.75rem;"><span class="callout-tag">1</span> Ayuda / Manual</span>
+                                <span class="mock-pill"><span class="callout-tag">2</span> 🔒 Admin</span>
+                            </div>
+                        </div>
+                        <div class="mock-card" style="text-align:center; background: linear-gradient(135deg, #2A004A, #4B0082); color:#fff;">
+                            <h4 style="margin-bottom:6px;">Bienvenidos al Centro Universitario Valle de Anáhuac</h4>
+                            <p style="font-size:0.8rem; margin-bottom:10px;">Formación Profesional y Excelencia Académica en Coacalco</p>
+                            <span class="mock-pill"><span class="callout-tag">3</span> Acceso a Portal</span>
+                        </div>
+                    </div>
+                    <div class="caption">Captura 1: Barra de navegación superior y portada principal del sistema.</div>
+                </div>
+
+                <ul class="step-list">
+                    <li><span class="callout-tag">1</span> <strong>Botón Ayuda / Manual:</strong> Abre esta guía de usuario en una nueva pestaña.</li>
+                    <li><span class="callout-tag">2</span> <strong>Botón Admin:</strong> Solicita la clave de seguridad para activar los permisos de administrador.</li>
+                    <li><span class="callout-tag">3</span> <strong>Botón Acceso a Portal:</strong> Abre la ventana emergente para elegir tu perfil (<em>Profesor, Estudiante o Administrador</em>).</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 2: MANUAL DEL ESTUDIANTE -->
+            <section id="estudiante" class="manual-section role-student">
+                <span class="role-badge badge-student">Perfil 1 • Estudiantes</span>
+                <h2>2. Manual de Usuario: Estudiante</h2>
+                <p>Este apartado está dirigido a los alumnos inscritos en el plantel que desean registrar su llegada diaria, consultar o personalizar su horario de clases y ubicar sus salones en el campus.</p>
+
+                <h3 id="est-login"><i class="fa-solid fa-right-to-bracket"></i> 2.1 Cómo Iniciar Sesión</h3>
+                <ol class="step-list">
+                    <li>En la pantalla de inicio, haz clic en el botón dorado <strong>"Acceso a Portal"</strong>.</li>
+                    <li>Selecciona la opción <strong>"Soy Estudiante"</strong>.</li>
+                    <li>Escribe tu <strong>nombre registrado</strong> (por ejemplo: <em>Leonardo Ortega Hernández</em> o <em>Ana Sofía Martínez</em>) y la contraseña institucional: <strong><code>1234</code></strong>.</li>
+                    <li>Presiona <strong>"Ingresar"</strong>. El sistema validará tu matrícula y registrará automáticamente tu hora exacta de llegada.</li>
+                </ol>
+
+                <h3 id="est-asistencia"><i class="fa-solid fa-clipboard-check"></i> 2.2 Pase de Asistencia y Consulta de Horario</h3>
+                <div class="screenshot-frame">
+                    <div class="browser-bar">
+                        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+                        <span>Portal de Estudiantes — Panel Principal</span>
+                    </div>
+                    <div class="screen-body">
+                        <div class="mock-card" style="margin-bottom:10px;">
+                            <strong>Asistencia Diaria del Estudiante</strong><br>
+                            <span>Estudiante: <strong>Leonardo Ortega Hernández</strong> | Matrícula: <strong>2026-CUVA-001</strong> | Estado: <span style="background:#D4EDDA; color:#155724; padding:2px 8px; border-radius:10px; font-weight:bold;">Presente</span></span>
+                        </div>
+                        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+                            <span style="background:#4B0082; color:#fff; padding:4px 10px; border-radius:5px; font-size:0.75rem;"><span class="callout-tag">1</span> Horario del Día de Hoy</span>
+                            <span style="background:#4B0082; color:#fff; padding:4px 10px; border-radius:5px; font-size:0.75rem;"><span class="callout-tag">2</span> Horario de la Semana</span>
+                            <span class="mock-pill"><span class="callout-tag">3</span> + Agregar Materia</span>
+                        </div>
+                        <table class="mock-table">
+                            <thead>
+                                <tr><th>Día</th><th>Materia</th><th>Docente</th><th>Aula</th><th>Horario</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lunes</td><td>Programación Web</td><td>Ing. Carlos Hernández</td><td>Salón 109</td><td>08:00 AM - 10:00 AM</td>
+                                    <td><span style="background:#28A745; color:#fff; padding:2px 6px; border-radius:4px;">Editar</span> <span style="background:#DC3545; color:#fff; padding:2px 6px; border-radius:4px;">Borrar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="caption">Captura 2: Tarjeta de asistencia automática y tabla interactiva de horario estudiantil.</div>
+                </div>
+
+                <h3 id="est-horario"><i class="fa-solid fa-calendar-days"></i> 2.3 Gestión de Materias en tu Horario</h3>
+                <ul class="step-list">
+                    <li><span class="callout-tag">1</span> <strong>Horario del Día de Hoy:</strong> Filtra la tabla para mostrar únicamente las clases correspondientes al día actual.</li>
+                    <li><span class="callout-tag">2</span> <strong>Horario de la Semana:</strong> Despliega todas tus materias de lunes a viernes.</li>
+                    <li><span class="callout-tag">3</span> <strong>Agregar / Editar / Borrar:</strong> Puedes añadir una nueva materia indicando día, docente, aula y hora, o modificar/eliminar las existentes.</li>
+                </ul>
+
+                <h3 id="est-mapa"><i class="fa-solid fa-map-location-dot"></i> 2.4 Consulta del Mapa Interactivo</h3>
+                <p>Haz clic en el botón <strong>"🗺️ Mapa"</strong> en la parte inferior de tu panel para desplegar el plano arquitectónico del plantel. Al pasar el cursor sobre cualquier salón (ejemplo: <em>Salón 109, Auditorio o Cancha</em>), aparecerá una ventana flotante indicando si está disponible u ocupado, qué materia se imparte y quién es el profesor.</p>
+            </section>
+
+            <!-- SECCIÓN 3: MANUAL DEL PROFESOR -->
+            <section id="docente" class="manual-section role-teacher">
+                <span class="role-badge badge-teacher">Perfil 2 • Profesores / Docentes</span>
+                <h2>3. Manual de Usuario: Profesor / Orientador</h2>
+                <p>El portal docente permite a los catedráticos registrar su entrada y salida laboral, justificar salidas anticipadas, administrar sus grupos asignados y verificar la disponibilidad de aulas.</p>
+
+                <h3 id="doc-login"><i class="fa-solid fa-chalkboard-user"></i> 3.1 Acceso al Portal Docente</h3>
+                <ol class="step-list">
+                    <li>Haz clic en <strong>"Acceso a Portal"</strong> &rarr; <strong>"Soy Profesor / Orientador"</strong>.</li>
+                    <li>Ingresa tu nombre registrado en la plantilla docente (ejemplo: <em>Carlos Hernández</em> o <em>Mariana López</em>) y la clave <strong><code>1234</code></strong>.</li>
+                    <li>El sistema registrará tu hora de ingreso con estatus <strong>"A Tiempo"</strong>.</li>
+                </ol>
+
+                <h3 id="doc-salida"><i class="fa-solid fa-clock"></i> 3.2 Registro de Hora de Salida y Justificación</h3>
+                <div class="screenshot-frame">
+                    <div class="browser-bar">
+                        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+                        <span>Portal Docente — Control de Salida</span>
+                    </div>
+                    <div class="screen-body">
+                        <div class="mock-card">
+                            <strong>Registro de Hora de Salida</strong>
+                            <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+                                <div style="border:1px solid #ccc; padding:5px 10px; border-radius:6px; flex:1; background:#fff;">Hora de Salida Real: <strong>01:15 PM</strong></div>
+                                <span style="background:#4B0082; color:#fff; padding:6px 12px; border-radius:6px;">Confirmar Salida</span>
+                            </div>
+                            <div style="background:#FFF3CD; color:#856404; padding:8px; border-radius:6px; margin-top:8px; font-size:0.78rem;">
+                                ⚠️ <strong>Salida Anticipada Detectada:</strong> Si la hora es anterior a las 2:00 PM (14:00), el sistema solicita obligatoriamente escribir el motivo para enviarlo al Administrador.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="caption">Captura 3: Módulo de registro de salida y alerta automática de salida temprana.</div>
+                </div>
+
+                <h3 id="doc-clases"><i class="fa-solid fa-map"></i> 3.3 Clases Asignadas y Mapa del Campus</h3>
+                <p>Al igual que en el módulo de estudiantes, puedes alternar entre tu horario diario o semanal, agregar nuevas clases y abrir el <strong>Mapa Interactivo</strong> para verificar qué aulas se encuentran libres antes de trasladar a un grupo.</p>
+            </section>
+
+            <!-- SECCIÓN 4: MANUAL DEL ADMINISTRADOR -->
+            <section id="admin" class="manual-section role-admin">
+                <span class="role-badge badge-admin">Perfil 3 • Administrador</span>
+                <h2>4. Manual de Usuario: Administrador</h2>
+                <p>El perfil de Administrador posee control total sobre la plataforma: edición visual de la página principal, gestión de las listas de profesores y estudiantes, envío de reportes disciplinarios por correo y modificación completa del mapa del plantel.</p>
+
+                <h3 id="adm-acceso"><i class="fa-solid fa-shield-halved"></i> 4.1 Activación del Modo Administrador</h3>
+                <ol class="step-list">
+                    <li>Haz clic en el botón dorado <strong>"Admin"</strong> en la esquina superior derecha (o dentro de <em>Acceso a Portal</em>).</li>
+                    <li>Ingresa el código de seguridad: <strong><code>1234</code></strong> y presiona <strong>"Verificar Clave"</strong>.</li>
+                    <li>Se activará una barra amarilla superior indicando que el <strong>Modo Administrador</strong> está activo, permitiendo editar directamente cualquier texto de la portada con solo hacer clic sobre él.</li>
+                </ol>
+
+                <h3 id="adm-usuarios"><i class="fa-solid fa-users-gear"></i> 4.2 Gestión de Profesores y Estudiantes</h3>
+                <div class="screenshot-frame">
+                    <div class="browser-bar">
+                        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+                        <span>Panel Administrador — Control Total</span>
+                    </div>
+                    <div class="screen-body">
+                        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                            <span style="background:#4B0082; color:#fff; padding:5px 10px; border-radius:6px; font-size:0.78rem;"><span class="callout-tag">1</span> Lista Profesores (7)</span>
+                            <span style="background:#4B0082; color:#fff; padding:5px 10px; border-radius:6px; font-size:0.78rem;"><span class="callout-tag">2</span> Lista Estudiantes (20)</span>
+                            <span style="background:#28A745; color:#fff; padding:5px 10px; border-radius:6px; font-size:0.78rem;"><span class="callout-tag">3</span> + Agregar Nuevo</span>
+                        </div>
+                        <table class="mock-table">
+                            <thead>
+                                <tr><th>#</th><th>Alumno</th><th>Asistencia</th><th>Carrera</th><th>Aula</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td><td>Leonardo Ortega Hernández</td><td><span style="background:#D4EDDA; color:#155724; padding:2px 6px; border-radius:8px;">Presente</span></td><td>Ing. en Sistemas</td><td>Salón 109</td>
+                                    <td><span style="background:#28A745; color:#fff; padding:2px 6px; border-radius:4px;">Editar</span> <span style="background:#DC3545; color:#fff; padding:2px 6px; border-radius:4px;"><span class="callout-tag">4</span> Reportar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="caption">Captura 4: Panel administrativo con filtros de listas, alta de usuarios y botones de edición/reporte.</div>
+                </div>
+
+                <ul class="step-list">
+                    <li><span class="callout-tag">1</span> <strong>Lista Profesores:</strong> Muestra los 7 docentes registrados, su asistencia, horario de salida real y justificaciones enviadas.</li>
+                    <li><span class="callout-tag">2</span> <strong>Lista Estudiantes:</strong> Muestra los 20 alumnos inscritos con su matrícula, carrera, aula y estatus de asistencia.</li>
+                    <li><span class="callout-tag">3</span> <strong>Agregar Nuevo:</strong> Registra nuevos profesores o alumnos en la base de datos permanente (se les asigna automáticamente la contraseña <code>1234</code>).</li>
+                    <li><span class="callout-tag">4</span> <strong>Editar / Reportar:</strong> Permite modificar cualquier dato del usuario (cambiar estado entre <em>Presente, Retardo o Falta</em>) o generar un reporte oficial.</li>
+                </ul>
+
+                <h3 id="adm-reportes"><i class="fa-solid fa-envelope-open-text"></i> 4.3 Envío de Reportes Automatizados por Gmail</h3>
+                <p>Al presionar el botón rojo <strong>"Reportar"</strong> junto a cualquier estudiante, el sistema abre automáticamente una redacción en <strong>Gmail</strong> prellenada con el nombre del alumno, su matrícula, carrera, fecha y hora exacta del incidente.</p>
+
+                <h3 id="adm-mapa"><i class="fa-solid fa-pen-to-square"></i> 4.4 Editor General del Mapa ("Modificar Mapa")</h3>
+                <div class="screenshot-frame">
+                    <div class="browser-bar">
+                        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+                        <span>Panel Administrador — Herramientas del Plano</span>
+                    </div>
+                    <div class="screen-body" style="text-align:center;">
+                        <span class="mock-pill" style="padding:8px 16px; font-size:0.85rem;">🗺️ Mapa</span>
+                        <span style="background:#4B0082; color:#fff; padding:8px 16px; border-radius:8px; font-size:0.85rem; font-weight:bold; margin-left:8px;">✏️ Modificar Mapa</span>
+                    </div>
+                    <div class="caption">Captura 5: Botones de visualización y edición general del mapa exclusivos del Administrador.</div>
+                </div>
+                <ol class="step-list">
+                    <li>En la parte inferior del Panel Administrador, haz clic en el botón morado <strong>"✏️ Modificar Mapa"</strong>.</li>
+                    <li>Se abrirá el <strong>Editor General del Mapa del Campus</strong>, una tabla con las 17 áreas del plantel (Salones 101 al 110, Audiovisual, Juzgado, Auditorio, Cancha, Explanadas y Sanitarios).</li>
+                    <li>Modifica directamente el <strong>Estado</strong> (<em>Disponible, Ocupado, Evento Magna, En Uso o Mantenimiento</em>), la <strong>Materia</strong>, el <strong>Profesor</strong> y el <strong>Grupo</strong>.</li>
+                    <li>Presiona <strong>"Guardar Todos los Cambios"</strong> para actualizar al instante el mapa de estudiantes, profesores y administrador.</li>
+                </ol>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 Centro Universitario Valle de Anáhuac - Plantel Coacalco • Documentación Técnica y Manual de Usuario del Sistema.
+    </footer>
+
+</body>
+</html>
